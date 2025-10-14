@@ -1,0 +1,31 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    int A, B;
+    cout << "Enter two numbers (A > B): ";
+    cin >> A >> B;
+
+    vector<string> actions; 
+
+    while (A > B) {
+        if (A % 2 == 0 && A / 2 >= B) {
+            actions.push_back(":2"); // Если A четное и можно делить
+            A /= 2;
+        } else {
+            actions.push_back("-1"); // Если A нечетное или делить нельзя
+            A -= 1;
+        }
+    }
+
+    // Выводим последовательность действий в обратном порядке
+    reverse(actions.begin(), actions.end());
+    for (const string& action : actions) {
+        cout << action << endl;
+    }
+
+    return 0;
+}
