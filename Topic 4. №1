@@ -1,0 +1,44 @@
+#include <iostream>
+#include <limits>
+
+using namespace std;
+
+int main() {
+    long long A, B; // long long для работы с большими числами
+    char operation;
+
+    cout << "Enter A, the operation sign (+, -, *, /), and B, separated by spaces: ";
+    cin >> A >> operation >> B;
+
+    
+    long long result;
+
+
+    switch (operation) {
+        case '+':
+            result = A + B;
+            break;
+        case '-':
+            result = A - B;
+            break;
+        case '*':
+            result = A * B;
+            break;
+        case '/':
+            if (B != 0) {
+                result = A / B; // Делим, если B не равно нулю
+            } else {
+                cout << "Mistake: Division by zero" << endl;
+                return 1; 
+            }
+            break;
+        default:
+            cout << "Error: Unknown operation" << endl;
+            return 1;
+    }
+
+    // Выводим результат
+    cout << "Result:" << result << endl;
+
+    return 0;
+}
